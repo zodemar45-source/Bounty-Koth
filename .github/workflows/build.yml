@@ -9,7 +9,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: unzip KOTH-Bounty-Plugins.zip
+      - run: unzip -o "$(find . -name '*.zip' | head -n 1)"
       - run: mvn -B package -f KOTH-Bounty-Plugins/pom.xml
       - uses: actions/upload-artifact@v6
         with:
